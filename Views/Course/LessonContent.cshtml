@@ -1,0 +1,923 @@
+﻿@model EnglishLearningPlatform.Models.Lesson
+@{
+    ViewData["Title"] = Model?.Title ?? "Bài học";
+    Layout = "_Layout";
+}
+
+@if (Model == null)
+{
+    <div class="alert alert-danger text-center" style="max-width: 500px; margin: 50px auto;">
+        <h4>❌ Không tìm thấy bài học</h4>
+        <p>Bài học bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.</p>
+        <a href="/courses" class="btn btn-primary">Quay lại danh sách khóa học</a>
+    </div>
+}
+else
+{
+    <style>
+        .lesson-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem 0;
+        }
+
+        .lesson-content-main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+            .lesson-header h1 {
+                font-size: 2.5rem;
+                font-weight: 800;
+                color: #2d3748;
+                margin-bottom: 0.5rem;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+        .content-section {
+            margin-bottom: 3rem;
+        }
+
+            .content-section h3 {
+                color: #4a5568;
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid #e2e8f0;
+            }
+
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            white-space: pre-line;
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .video-section {
+            margin: 3rem 0;
+        }
+
+            .video-section h3 {
+                color: #4a5568;
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+            }
+
+        .video-container {
+            background: #1a202c;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+            .video-container iframe {
+                width: 100%;
+                height: 400px;
+                border: none;
+            }
+
+        .exercises-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+            .exercises-section h3 {
+                color: #4a5568;
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+            }
+
+        .exercise-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+            .exercise-card.current {
+                border-color: #667eea;
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+            }
+
+            .exercise-card.correct {
+                border-color: #48bb78;
+                background: #f0fff4;
+            }
+
+            .exercise-card.incorrect {
+                border-color: #f56565;
+                background: #fff5f5;
+            }
+
+        .exercise-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+            .option:hover {
+                border-color: #667eea;
+                background: #f7fafc;
+            }
+
+            .option.selected {
+                background: #667eea;
+                color: white;
+                border-color: #667eea;
+            }
+
+            .option.correct {
+                background: #48bb78;
+                color: white;
+                border-color: #48bb78;
+            }
+
+            .option.incorrect {
+                background: #f56565;
+                color: white;
+                border-color: #f56565;
+            }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #edf2f7;
+            border-radius: 8px;
+            display: none;
+        }
+
+            .explanation.show {
+                display: block;
+            }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .wrong-question-detail {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 16px 16px 0 0 !important;
+            padding: 1.5rem;
+        }
+
+            .card-header h5 {
+                color: white;
+                font-weight: 700;
+                margin: 0;
+            }
+
+        .sound-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .sound-item:last-child {
+                border-bottom: none;
+            }
+
+        .sound-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+            .sound-btn:hover {
+                background: #5a67d8;
+                transform: translateY(-2px);
+            }
+
+            .sound-btn.playing {
+                background: #48bb78;
+            }
+
+        .record-btn {
+            background: #ed8936;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+            .record-btn:hover {
+                background: #dd6b20;
+                transform: translateY(-2px);
+            }
+
+            .record-btn.recording {
+                background: #f56565;
+                animation: pulse 1.5s infinite;
+            }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .sidebar-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            white-space: pre-line;
+        }
+    </style>
+
+    <div class="lesson-container">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- SIDEBAR -->
+                <div class="col-md-3">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">📚 Nội dung bài học</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="sidebar-content">
+                                @{
+                                    var sidebarContent = Model.Content ?? "";
+                                    var formattedSidebar = sidebarContent.Replace("\r\n", "<br>")
+                                    .Replace("\n", "<br>")
+                                    .Replace("•", "•");
+                                }
+                                @Html.Raw(formattedSidebar)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PHẦN LUYỆN PHÁT ÂM -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">🎤 Luyện phát âm</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="pronunciation-section">
+                                @foreach (var letter in new[] { "A", "E", "I", "O", "U" })
+                                {
+                                    <div class="sound-item mb-2">
+                                        <button class="btn btn-outline-primary btn-sm sound-btn"
+                                                onclick="playSound('@letter')">
+                                            <i class="fas fa-play"></i> Chữ @letter
+                                        </button>
+                                        <small class="text-muted ms-2">/@GetSoundText(letter)/</small>
+                                    </div>
+                                }
+
+                                <hr>
+                                <button class="btn btn-warning w-100 record-btn" onclick="toggleRecording()">
+                                    <i class="fas fa-microphone"></i>
+                                    <span id="record-text">Bắt Đầu Ghi Âm</span>
+                                </button>
+                                <div id="recording-status" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN CONTENT -->
+                <div class="col-md-9">
+                    <div class="lesson-content-main">
+                        <div class="lesson-header">
+                            <h1>@Model.Title</h1>
+                            <p class="text-muted">Thời lượng: @Model.Duration phút</p>
+                        </div>
+
+                        <!-- VIDEO SECTION -->
+                        @if (!string.IsNullOrEmpty(Model.VideoUrl))
+                        {
+                            <div class="video-section">
+                                <h3>🎬 Video bài giảng</h3>
+                                <div class="video-container">
+                                    @{
+                                        // CHUYỂN ĐỔI URL YOUTUBE SANG ĐỊNH DẠNG EMBED
+                                        var videoUrl = Model.VideoUrl;
+                                        if (videoUrl.Contains("youtu.be"))
+                                        {
+                                            var videoId = videoUrl.Split('/').Last().Split('?').First();
+                                            videoUrl = $"https://www.youtube.com/embed/{videoId}";
+                                        }
+                                        else if (videoUrl.Contains("youtube.com/watch"))
+                                        {
+                                            // ĐÃ SỬA LỖI: Dùng " thay vì '
+                                            var videoId = videoUrl.Split("v=").Last().Split("&").First();
+                                            videoUrl = $"https://www.youtube.com/embed/{videoId}";
+                                        }
+                                    }
+                                    <iframe src="@videoUrl"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- NỘI DUNG CHI TIẾT -->
+                        <div class="content-section">
+                            <h3>📖 Nội dung chi tiết</h3>
+                            <div class="content-text">
+                                @{
+                                    var content = Model.Content ?? "";
+                                    var formattedContent = content.Replace("\r\n", "<br>")
+                                    .Replace("\n", "<br>")
+                                    .Replace("•", "•");
+                                }
+                                @Html.Raw(formattedContent)
+                            </div>
+                        </div>
+
+                        <!-- EXERCISES SECTION -->
+                        <div class="exercises-section" id="quiz-section">
+                            <h3>📝 Bài tập thực hành</h3>
+
+                            @if (Model.Exercises?.Any() == true)
+                            {
+                                <div id="quiz-container" class="mb-3">
+                                    <!-- Quiz content will be loaded here -->
+                                </div>
+
+                                <div class="quiz-controls">
+                                    <button id="prev-btn" class="btn btn-secondary" onclick="previousQuestion()" disabled>
+                                        <i class="fas fa-arrow-left"></i> Câu trước
+                                    </button>
+
+                                    <span id="progress-counter" class="fw-bold">1/@Model.Exercises.Count</span>
+
+                                    <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">
+                                        Câu tiếp theo <i class="fas fa-arrow-right"></i>
+                                    </button>
+
+                                    <button id="submit-btn" class="btn btn-success" onclick="submitQuiz()" style="display: none;">
+                                        <i class="fas fa-paper-plane"></i> Nộp bài
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Bài học này chưa có bài tập.
+                                </div>
+                            }
+                        </div>
+
+                        <!-- RESULTS SECTION -->
+                        <div id="result-section" class="result-container" style="display: none;">
+                            <div class="text-center">
+                                <div class="score-circle">
+                                    <h1 id="score-circle" class="display-4 fw-bold">0%</h1>
+                                </div>
+                                <h4 id="score-text" class="mb-3">Điểm số: 0%</h4>
+                                <div id="score-message" class="alert alert-info mb-4">
+                                    <!-- Result message will appear here -->
+                                </div>
+                                <button class="btn btn-primary restart-btn me-2" onclick="restartQuiz()">
+                                    <i class="fas fa-redo"></i> Làm lại bài tập
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEBUG INFO (Có thể xóa sau khi chạy ổn) -->
+    <div class="mt-3 p-3 bg-light rounded">
+        <small class="text-muted">
+            <strong>Debug Info:</strong>
+            LessonId: @Model.LessonId |
+            Exercises: @Model.Exercises?.Count |
+            Title: @Model.Title |
+            VideoUrl: @Model.VideoUrl
+        </small>
+    </div>
+}
+
+@functions {
+    public string GetSoundText(string letter)
+    {
+        return letter switch
+        {
+            "A" => "cake",
+            "E" => "see",
+            "I" => "like",
+            "O" => "go",
+            "U" => "you",
+            _ => "sound"
+        };
+    }
+}
+
+@section Scripts {
+    <script>
+        // ========== PHẦN ÂM THANH ==========
+        const soundData = {
+            'A': { text: 'cake', audio: 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/cake--_gb_1.mp3' },
+            'E': { text: 'see', audio: 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/see--_gb_1.mp3' },
+            'I': { text: 'like', audio: 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/like--_gb_1.mp3' },
+            'O': { text: 'go', audio: 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/go--_gb_1.mp3' },
+            'U': { text: 'you', audio: 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/you--_gb_1.mp3' }
+        };
+
+        let currentAudio = null;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        function playSound(letter) {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+            document.querySelectorAll('.sound-btn').forEach(btn => {
+                btn.classList.remove('playing');
+                btn.innerHTML = '<i class="fas fa-play"></i> Chữ ' + letter;
+            });
+
+            const button = event.target;
+            button.classList.add('playing');
+            button.innerHTML = '<i class="fas fa-volume-up"></i> Đang phát...';
+
+            const sound = soundData[letter];
+            currentAudio = new Audio(sound.audio);
+
+            currentAudio.play().catch(error => {
+                console.error('Lỗi phát âm thanh:', error);
+                button.innerHTML = '<i class="fas fa-play"></i> Chữ ' + letter;
+                button.classList.remove('playing');
+            });
+
+            currentAudio.onended = function() {
+                button.innerHTML = '<i class="fas fa-play"></i> Chữ ' + letter;
+                button.classList.remove('playing');
+            };
+        }
+
+        async function toggleRecording() {
+            const recordBtn = document.querySelector('.record-btn');
+            const recordText = document.getElementById('record-text');
+            const statusDiv = document.getElementById('recording-status');
+
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+
+                        statusDiv.innerHTML = `
+                            <div class="alert alert-success">
+                                <p>✅ Ghi âm hoàn tất! Nghe lại:</p>
+                                <audio controls src="${audioUrl}" class="w-100 mt-2"></audio>
+                                <p class="mt-2 small">
+                                    <i class="fas fa-lightbulb"></i> So sánh với âm thanh mẫu ở trên!
+                                </p>
+                            </div>
+                        `;
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtn.classList.add('recording');
+                    recordText.textContent = 'Dừng Ghi Âm';
+                    statusDiv.innerHTML = '<div class="alert alert-info">🎤 Đang ghi âm... Nói to và rõ ràng!</div>';
+
+                } catch (error) {
+                    console.error('Lỗi truy cập microphone:', error);
+                    alert('Không thể truy cập microphone. Vui lòng cho phép quyền ghi âm!');
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtn.classList.remove('recording');
+                recordText.textContent = 'Bắt Đầu Ghi Âm';
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        // ========== PHẦN BÀI TẬP ==========
+        const exercises = [
+            @if (Model.Exercises?.Any() == true)
+            {
+                    foreach (var exercise in Model.Exercises.OrderBy(e => e.OrderIndex))
+                    {
+                            string[] optionsArray = new string[0];
+                            if (!string.IsNullOrEmpty(exercise.Options))
+                            {
+                                    try
+                                    {
+                                            optionsArray = System.Text.Json.JsonSerializer.Deserialize<string[]>(exercise.Options) ?? new string[0];
+                                    }
+                                    catch
+                                    {
+                                            optionsArray = new string[0];
+                                    }
+                            }
+
+                            var question = exercise.Question ?? "";
+                            var explanation = exercise.Explanation ?? "";
+
+                            <text>
+                            {
+                                id: @exercise.ExerciseId,
+                                question: "@Html.Raw(System.Net.WebUtility.HtmlEncode(question).Replace("\"", "&quot;").Replace("'", "&#39;"))",
+                                options: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(optionsArray)),
+                                correctAnswer: "@exercise.CorrectAnswer",
+                                explanation: "@Html.Raw(System.Net.WebUtility.HtmlEncode(explanation).Replace("\"", "&quot;").Replace("'", "&#39;"))"
+                            },
+                            </text>
+                    }
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(exercises.length).fill(null);
+        let quizSubmitted = false;
+
+        function displayCurrentQuestion() {
+            if (exercises.length === 0) return;
+
+            const quizContainer = document.getElementById('quiz-container');
+            const exercise = exercises[currentQuestionIndex];
+
+            let optionsHtml = '';
+            if (exercise.options && exercise.options.length > 0) {
+                exercise.options.forEach((option, index) => {
+                    const optionLetter = String.fromCharCode(65 + index);
+                    const isSelected = userAnswers[currentQuestionIndex] === optionLetter;
+                    const isCorrect = quizSubmitted && optionLetter === exercise.correctAnswer;
+                    const isIncorrect = quizSubmitted && isSelected && optionLetter !== exercise.correctAnswer;
+
+                    let optionClass = 'option';
+                    if (isSelected) optionClass += ' selected';
+                    if (isCorrect) optionClass += ' correct';
+                    if (isIncorrect) optionClass += ' incorrect';
+
+                    optionsHtml += `
+                        <div class="${optionClass}" onclick="selectOption('${optionLetter}')">
+                            <strong>${optionLetter}.</strong> ${option}
+                        </div>
+                    `;
+                });
+            }
+
+            const explanationClass = quizSubmitted ? 'explanation show' : 'explanation';
+            const explanationHtml = quizSubmitted ? `
+                <div class="${explanationClass}">
+                    <strong>💡 Giải thích:</strong> ${exercise.explanation}
+                </div>
+            ` : '';
+
+            quizContainer.innerHTML = `
+                <div class="exercise-card ${quizSubmitted ? (userAnswers[currentQuestionIndex] === exercise.correctAnswer ? 'correct' : 'incorrect') : 'current'}">
+                    <div class="exercise-question mb-3">
+                        <h5>Câu ${currentQuestionIndex + 1}:</h5>
+                        <p class="mb-0">${exercise.question}</p>
+                    </div>
+                    <div class="exercise-options">
+                        ${optionsHtml}
+                    </div>
+                    ${explanationHtml}
+                </div>
+            `;
+
+            document.getElementById('progress-counter').textContent =
+                `${currentQuestionIndex + 1}/${exercises.length}`;
+
+            updateNavigationButtons();
+        }
+
+        function selectOption(option) {
+            if (quizSubmitted) return;
+            userAnswers[currentQuestionIndex] = option;
+            displayCurrentQuestion();
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < exercises.length - 1) {
+                currentQuestionIndex++;
+                displayCurrentQuestion();
+            }
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentQuestionIndex === exercises.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            submitBtn.disabled = !allAnswered;
+        }
+
+        async function submitQuiz() {
+            quizSubmitted = true;
+
+            let correctCount = 0;
+            exercises.forEach((exercise, index) => {
+                if (userAnswers[index] === exercise.correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / exercises.length) * 100);
+
+            const userAnswersString = userAnswers.map((answer, index) =>
+                `${index + 1}-${answer || 'N/A'}`
+            ).join(',');
+
+            const submissionData = {
+                userId: 1,
+                lessonId: @Model.LessonId,
+                userAnswers: userAnswersString
+            };
+
+            try {
+                const response = await fetch('/api/exercise/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(submissionData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showDetailedResult(result);
+                } else {
+                    showBasicResult(score, correctCount, exercises.length);
+                }
+
+            } catch (error) {
+                console.error('Lỗi khi gửi kết quả:', error);
+                showBasicResult(score, correctCount, exercises.length);
+            }
+        }
+
+        function showDetailedResult(result) {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            document.getElementById('score-circle').textContent = `${result.score}%`;
+            document.getElementById('score-text').textContent = `Điểm số: ${result.score}%`;
+
+            let messageHtml = `
+                <div class="alert alert-${result.score >= 70 ? 'success' : 'warning'}">
+                    <strong>${result.performance}</strong><br>
+                    Số câu đúng: ${result.correctAnswers}/${result.totalQuestions}
+                </div>
+            `;
+
+            if (result.wrongQuestions && result.wrongQuestions.length > 0) {
+                const wrongQuestionsHtml = result.wrongQuestions.map(wq => `
+                    <div class="wrong-question-detail">
+                        <strong>Câu ${wq.questionNumber}:</strong> ${wq.question}<br>
+                        <span class="text-danger">❌ Bạn chọn: ${wq.userAnswer || 'Không chọn'}</span> |
+                        <span class="text-success">✅ Đáp án đúng: ${wq.correctAnswer}</span><br>
+                        <em>💡 ${wq.explanation || 'Không có giải thích'}</em>
+                    </div>
+                `).join('');
+
+                messageHtml += `
+                    <div class="mt-3">
+                        <h5>📋 Chi tiết các câu sai:</h5>
+                        ${wrongQuestionsHtml}
+                    </div>
+                `;
+            } else {
+                messageHtml += `<div class="alert alert-success">Tuyệt vời! Bạn không sai câu nào! 🎉</div>`;
+            }
+
+            document.getElementById('score-message').innerHTML = messageHtml;
+
+            const restartBtn = document.querySelector('.restart-btn');
+            restartBtn.insertAdjacentHTML('afterend', `
+                <button class="btn btn-warning ms-2" onclick="showAllQuestions()">
+                    📖 Xem lại tất cả câu hỏi
+                </button>
+            `);
+        }
+
+        function showBasicResult(score, correctCount, totalQuestions) {
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('result-section').style.display = 'block';
+
+            document.getElementById('score-circle').textContent = `${score}%`;
+            document.getElementById('score-text').textContent = `Điểm số: ${score}%`;
+
+            let message = '';
+            if (score >= 90) {
+                message = '🎉 Xuất sắc! Bạn đã nắm vững bài học này!';
+            } else if (score >= 70) {
+                message = '👍 Tốt lắm! Bạn hiểu rõ nội dung bài học!';
+            } else if (score >= 50) {
+                message = '💪 Khá tốt! Hãy ôn tập thêm một chút!';
+            } else {
+                message = '📚 Cần cố gắng hơn! Hãy xem lại bài học!';
+            }
+
+            document.getElementById('score-message').innerHTML = `
+                <div class="alert alert-${score >= 70 ? 'success' : 'warning'}">
+                    ${message}<br>
+                    <small>Số câu đúng: ${correctCount}/${totalQuestions}</small>
+                </div>
+            `;
+        }
+
+        function showAllQuestions() {
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+
+            const quizContainer = document.getElementById('quiz-container');
+            let allQuestionsHtml = '';
+
+            exercises.forEach((exercise, index) => {
+                let optionsHtml = '';
+                if (exercise.options && exercise.options.length > 0) {
+                    exercise.options.forEach((option, optIndex) => {
+                        const optionLetter = String.fromCharCode(65 + optIndex);
+                        const isSelected = userAnswers[index] === optionLetter;
+                        const isCorrect = optionLetter === exercise.correctAnswer;
+                        const isIncorrect = isSelected && optionLetter !== exercise.correctAnswer;
+
+                        let optionClass = 'option';
+                        if (isSelected) optionClass += ' selected';
+                        if (isCorrect) optionClass += ' correct';
+                        if (isIncorrect) optionClass += ' incorrect';
+
+                        optionsHtml += `
+                            <div class="${optionClass}" style="cursor: default;">
+                                <strong>${optionLetter}.</strong> ${option}
+                            </div>
+                        `;
+                    });
+                }
+
+                allQuestionsHtml += `
+                    <div class="exercise-card ${userAnswers[index] === exercise.correctAnswer ? 'correct' : 'incorrect'}"
+                         style="margin-bottom: 2rem;">
+                        <div class="exercise-question mb-3">
+                            <h5>Câu ${index + 1}:</h5>
+                            <p class="mb-0">${exercise.question}</p>
+                        </div>
+                        <div class="exercise-options">
+                            ${optionsHtml}
+                        </div>
+                        <div class="explanation show">
+                            <strong>💡 Giải thích:</strong> ${exercise.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            quizContainer.innerHTML = allQuestionsHtml;
+            document.querySelector('.quiz-controls').style.display = 'none';
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(exercises.length).fill(null);
+            quizSubmitted = false;
+
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            document.querySelector('.quiz-controls').style.display = 'flex';
+
+            displayCurrentQuestion();
+        }
+
+        // KHỞI TẠO
+        document.addEventListener('DOMContentLoaded', function() {
+            if (exercises.length > 0) {
+                displayCurrentQuestion();
+            }
+        });
+    </script>
+}

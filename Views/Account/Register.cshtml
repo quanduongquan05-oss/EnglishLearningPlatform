@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Đăng Ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">Đăng Ký</h2>
+                        <p class="text-muted">Tạo tài khoản mới</p>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control form-control-lg" id="fullName" name="fullName" required
+                                   placeholder="Nhập họ và tên">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" required
+                                   placeholder="Nhập email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phoneNumber" class="form-label">Số điện thoại</label>
+                            <input type="tel" class="form-control form-control-lg" id="phoneNumber" name="phoneNumber"
+                                   placeholder="Nhập số điện thoại">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input type="password" class="form-control form-control-lg" id="password" name="password" required
+                                   placeholder="Nhập mật khẩu">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                            <input type="password" class="form-control form-control-lg" id="confirmPassword" name="confirmPassword" required
+                                   placeholder="Nhập lại mật khẩu">
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">Đăng Ký</button>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                Đã có tài khoản?
+                                <a href="@Url.Action("Login", "Account")" class="text-primary text-decoration-none">Đăng nhập</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

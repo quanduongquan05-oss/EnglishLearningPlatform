@@ -1,0 +1,333 @@
+﻿@model List<EnglishLearningPlatform.Models.Course>
+
+@{
+    ViewData["Title"] = "EnglishMaster - Nền Tảng Học Tiếng Anh Thế Hệ Mới";
+}
+
+<!-- Premium Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content">
+                <div class="mb-4">
+                    <span class="badge bg-light text-primary px-3 py-2 mb-3" style="font-size: 0.9rem;">
+                        <i class="fas fa-star me-2"></i>NỀN TẢNG HỌC TIẾNG ANH #1 VIỆT NAM
+                    </span>
+                </div>
+
+                <h1 class="hero-title">
+                    Tiếng Anh
+                    <span class="d-block gradient-text">Đẳng Cấp Trảng Bom</span>
+                    Cho Người Việt
+                </h1>
+
+                <p class="hero-subtitle">
+                    Khám phá phương pháp học đột phá tiếng anh với Dương Quân 
+                    Biến tiếng Anh thành lợi thế cạnh tranh của bạn.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                    <a href="/Course" class="btn btn-primary btn-lg px-5 py-3">
+                        <i class="fas fa-play-circle me-2"></i>Bắt Đầu Học Ngay
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg px-5 py-3">
+                        <i class="fas fa-play me-2"></i>Xem Demo
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="d-flex flex-wrap align-items-center gap-4 text-light opacity-90">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>100+ Học viên</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>98% Hài lòng</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span>Hỗ trợ 24/7</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center position-relative">
+                <!-- Animated Background Elements -->
+                <div class="position-absolute top-0 start-0 w-100 h-100 floating" style="z-index: 1;">
+                    <div class="position-absolute" style="top: 20%; left: 10%;">
+                        <div class="feature-icon" style="width: 60px; height: 60px; background: rgba(255,255,255,0.2);">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                    </div>
+                    <div class="position-absolute" style="top: 60%; right: 15%;">
+                        <div class="feature-icon" style="width: 50px; height: 50px; background: rgba(255,255,255,0.2);">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Hero Visual -->
+                <div class="position-relative" style="z-index: 2;">
+                    <div class="feature-icon mx-auto floating" style="width: 120px; height: 120px; margin-bottom: 2rem;">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-light mb-3">Học Một Lần - Nhớ Cả Đời</h3>
+                    <p class="text-light opacity-80">Đầu tư thông minh cho tương lai của bạn</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Stats Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-lg-3 col-6">
+                <div class="p-4">
+                    <h2 class="fw-bold text-primary mb-2" style="font-size: 3rem;">10K+</h2>
+                    <p class="text-muted fw-semibold">Học Viên Thành Công</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="p-4">
+                    <h2 class="fw-bold text-primary mb-2" style="font-size: 3rem;">500+</h2>
+                    <p class="text-muted fw-semibold">Giờ Học Chất Lượng</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="p-4">
+                    <h2 class="fw-bold text-primary mb-2" style="font-size: 3rem;">50+</h2>
+                    <p class="text-muted fw-semibold">Chuyên Gia Đào Tạo</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="p-4">
+                    <h2 class="fw-bold text-primary mb-2" style="font-size: 3rem;">24/7</h2>
+                    <p class="text-muted fw-semibold">Hỗ Trợ Tận Tâm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Features Section -->
+<section id="features" class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <span class="badge bg-primary px-3 py-2 mb-3">TÍNH NĂNG ĐỘT PHÁ</span>
+                <h2 class="fw-bold mb-3">Trải Nghiệm Học Tập<br>Thế Hệ Mới</h2>
+                <p class="text-muted fs-5">Công nghệ tiên tiến mang đến hiệu quả học tập vượt trội</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">AI Coaching</h4>
+                    <p class="text-muted">Trợ lý AI thông minh phân tích điểm mạnh yếu và đề xuất lộ trình học tập cá nhân hóa</p>
+                    <div class="mt-3">
+                        <span class="badge bg-primary">MỚI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">VR Immersion</h4>
+                    <p class="text-muted">Trải nghiệm thực tế ảo tương tác với người bản xứ trong môi trường thực tế</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success">ĐỘC QUYỀN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Smart Analytics</h4>
+                    <p class="text-muted">Theo dõi chi tiết tiến độ học tập với báo cáo thông minh và gợi ý cải thiện</p>
+                    <div class="mt-3">
+                        <span class="badge bg-info">THÔNG MINH</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premium Courses Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <span class="badge bg-primary px-3 py-2 mb-3">KHÓA HỌC ĐỈNH CAO</span>
+                <h2 class="fw-bold mb-3">Lộ Trình Học Tập<br>Được Cá Nhân Hóa</h2>
+                <p class="text-muted fs-5">Chọn khóa học phù hợp với mục tiêu và trình độ của bạn</p>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var course in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card">
+                            <div class="course-image">
+                                <i class="fas fa-book-open floating"></i>
+                            </div>
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="fw-bold">@course.Title</h5>
+                                    <span class="price-tag">
+                                        @if (course.Price == 0)
+                                        {
+                                            <text>MIỄN PHÍ</text>
+                                        }
+                                        else
+                                        {
+                                            @course.Price.ToString("N0")
+                                
+                                            <small>₫</small>
+                                        }
+                                    </span>
+                                </div>
+                                <p class="text-muted mb-3">@course.Description</p>
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="badge bg-primary">@course.Level</span>
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>@course.Duration phút
+                                    </small>
+                                </div>
+
+                                <div class="progress mb-3" style="height: 6px;">
+                                    <div class="progress-bar" style="width: 0%; background: var(--gradient);"></div>
+                                </div>
+
+                                <a href="/Course/Details/@course.CourseId" class="btn btn-primary w-100">
+                                    <i class="fas fa-arrow-right me-2"></i>Khám Phá Ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="/Course" class="btn btn-outline-primary btn-lg px-5">
+                    <i class="fas fa-list me-2"></i>Xem Tất Cả Khóa Học
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <div class="feature-icon mx-auto mb-3" style="background: var(--gradient);">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h4 class="text-muted">Đang cập nhật khóa học cao cấp</h4>
+                <p class="text-muted">Các khóa học đẳng cấp sẽ sớm được ra mắt</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Premium CTA Section -->
+<section class="py-5 text-white" style="background: var(--gradient);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start">
+                <h3 class="fw-bold mb-2 fs-2">Sẵn Sàng Thay Đổi Tương Lai?</h3>
+                <p class="mb-0 opacity-90 fs-5">Đăng ký ngay để nhận ưu đãi đặc biệt và bắt đầu hành trình chinh phục tiếng Anh đẳng cấp</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+                <a href="/Account/Register" class="btn btn-light btn-lg px-5 py-3 fw-bold">
+                    <i class="fas fa-rocket me-2"></i>Bắt Đầu Ngay
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Indicators -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-lg-10 mx-auto">
+                <h5 class="text-muted mb-4">ĐƯỢC TIN TƯỞNG BỞI</h5>
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-university text-primary fs-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-building text-primary fs-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-graduation-cap text-primary fs-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-award text-primary fs-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-medal text-primary fs-2"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-4">
+                        <div class="p-3 bg-white rounded-3 shadow-sm">
+                            <i class="fas fa-trophy text-primary fs-2"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .gradient-text {
+        background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .progress-bar {
+        transition: width 2s ease-in-out;
+    }
+
+    .course-card:hover .progress-bar {
+        width: 75% !important;
+    }
+</style>
+
+<script>
+    // Animate progress bars on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        const progressBars = document.querySelectorAll('.progress-bar');
+
+        progressBars.forEach(bar => {
+            bar.style.width = '0%';
+        });
+    });
+</script>

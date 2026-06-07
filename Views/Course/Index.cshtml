@@ -1,0 +1,565 @@
+﻿@{
+    ViewData["Title"] = "Khóa Học";
+}
+
+<style>
+    .courses-page * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .courses-page {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+        padding-top: 80px; /* QUAN TRỌNG: Thêm padding top để tránh bị navbar che */
+        min-height: 100vh;
+    }
+
+    .courses-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Hero section - ĐÃ SỬA */
+    .courses-hero {
+        background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+        height: 300px; /* Giảm chiều cao */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        margin-bottom: 2rem;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+        .courses-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+    .courses-hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 20px;
+    }
+
+    .courses-hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .courses-hero p {
+        font-size: 1.2rem;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    /* Courses section - ĐÃ SỬA */
+    .courses-section {
+        padding: 2rem 0 4rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-size: 2.2rem;
+        color: #1e3c72;
+        padding-top: 20px;
+    }
+
+    .filters {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 10px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .filter-btn {
+        background: white;
+        border: 1px solid #ddd;
+        padding: 0.5rem 1.5rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .course-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+    }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+    .course-image {
+        height: 200px;
+        overflow: hidden;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+    .course-card:hover .course-image img {
+        transform: scale(1.1);
+    }
+
+    .course-content {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        position: relative;
+        z-index: 2;
+    }
+
+    .course-badge-free {
+        display: inline-block;
+        background: #28a745;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-bottom: 0.8rem;
+    }
+
+    .course-badge-premium {
+        display: inline-block;
+        background: #ffc107;
+        color: #000;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-bottom: 0.8rem;
+    }
+
+    .course-category {
+        display: inline-block;
+        background: #e9ecef;
+        color: #495057;
+        padding: 0.3rem 0.8rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        margin-bottom: 0.8rem;
+        align-self: flex-start;
+    }
+
+    .course-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+        color: #1e3c72;
+        line-height: 1.3;
+        min-height: 3.2rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .course-description {
+        color: #6c757d;
+        margin-bottom: 1.2rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        flex-grow: 1;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 4.5rem;
+    }
+
+    .course-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #6c757d;
+        padding: 0.5rem 0;
+        border-top: 1px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .course-price {
+        font-weight: bold;
+        color: #28a745;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .course-price-free {
+        font-weight: bold;
+        color: #28a745;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .course-btn {
+        display: block;
+        background: #1e3c72;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+        font-size: 1rem;
+        margin-top: auto;
+        position: relative;
+        z-index: 3;
+    }
+
+    .course-btn-free {
+        display: block;
+        background: #28a745;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+        font-size: 1rem;
+        margin-top: auto;
+        position: relative;
+        z-index: 3;
+    }
+
+    .course-btn:hover {
+        background: #2a5298;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .course-btn-free:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .loading {
+        text-align: center;
+        padding: 2rem;
+        font-size: 1.2rem;
+        color: #6c757d;
+        grid-column: 1 / -1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .error {
+        text-align: center;
+        padding: 2rem;
+        font-size: 1.2rem;
+        color: #dc3545;
+        grid-column: 1 / -1;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Thêm spacing cho toàn bộ trang */
+    .courses-main-content {
+        min-height: calc(100vh - 200px);
+        position: relative;
+    }
+
+    /* Responsive - ĐÃ SỬA */
+    @@media (max-width: 768px) {
+        .courses-page {
+            padding-top: 70px; /* Giảm padding top cho mobile */
+        }
+
+        .courses-hero {
+            height: 200px;
+            margin-top: 10px;
+        }
+
+            .courses-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .courses-hero p {
+                font-size: 1rem;
+            }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .courses-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .filters {
+            gap: 5px;
+        }
+
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .courses-page {
+            padding-top: 60px;
+        }
+
+        .courses-hero {
+            height: 150px;
+        }
+
+            .courses-hero h1 {
+                font-size: 1.5rem;
+            }
+
+        .courses-container {
+            padding: 0 15px;
+        }
+    }
+</style>
+
+<div class="courses-page">
+    <div class="courses-main-content">
+        <section class="courses-hero">
+            <div class="courses-hero-content">
+                <h1>Khóa Học Tiếng Anh Chất Lượng</h1>
+                <p>Nâng cao kỹ năng tiếng Anh với các khóa học được thiết kế bởi chuyên gia</p>
+            </div>
+        </section>
+
+        <section class="courses-section">
+            <div class="courses-container">
+                <h2 class="section-title">Danh Sách Khóa Học</h2>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Tất Cả</button>
+                    <button class="filter-btn" data-filter="beginner">Người Mới Bắt Đầu</button>
+                    <button class="filter-btn" data-filter="intermediate">Trung Cấp</button>
+                    <button class="filter-btn" data-filter="advanced">Nâng Cao</button>
+                    <button class="filter-btn" data-filter="business">Tiếng Anh Thương Mại</button>
+                </div>
+
+                <div id="courses-container" class="courses-grid">
+                    <div class="loading">Đang tải khóa học...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hàm tải khóa học từ API backend
+        function loadCoursesFromAPI() {
+            fetch('/Course/GetCourses')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Lỗi kết nối server');
+                    }
+                    return response.json();
+                })
+                .then(courses => {
+                    displayCourses('all', courses);
+                })
+                .catch(error => {
+                    console.error('Lỗi tải khóa học:', error);
+                    document.getElementById('courses-container').innerHTML =
+                        '<div class="error">Lỗi tải dữ liệu. Vui lòng thử lại sau.</div>';
+                });
+        }
+
+        // Hàm hiển thị khóa học
+        function displayCourses(filter = 'all', coursesData = []) {
+            const container = document.getElementById('courses-container');
+
+            // Lọc khóa học theo danh mục
+            const filteredCourses = filter === 'all'
+                ? coursesData
+                : coursesData.filter(course => course.category === filter);
+
+            // Xóa nội dung hiện tại
+            container.innerHTML = '';
+
+            // Kiểm tra nếu không có khóa học nào
+            if (filteredCourses.length === 0) {
+                container.innerHTML = '<div class="loading">Không có khóa học nào trong danh mục này.</div>';
+                return;
+            }
+
+            // Tạo HTML cho từng khóa học
+            filteredCourses.forEach(course => {
+                const badge = course.isFree ?
+                    '<span class="course-badge-free">MIỄN PHÍ</span>' :
+                    '<span class="course-badge-premium">PREMIUM</span>';
+
+                const priceClass = course.isFree ? 'course-price-free' : 'course-price';
+                const buttonClass = course.isFree ? 'course-btn-free' : 'course-btn';
+                const buttonText = course.isFree ? 'Học Ngay' : 'Học Thử';
+                const priceDisplay = course.isFree ? 'MIỄN PHÍ' : course.price;
+
+                const courseElement = document.createElement('div');
+                courseElement.className = 'course-card';
+                courseElement.innerHTML = `
+                    <div class="course-image">
+                        <img src="${course.image || 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'}" alt="${course.title}" loading="lazy">
+                    </div>
+                    <div class="course-content">
+                        ${badge}
+                        <span class="course-category">${getCategoryName(course.category)}</span>
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-description">${course.description}</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> ${course.duration || 'N/A'}</span>
+                            <span><i class="fas fa-users"></i> ${course.students || '0'} học viên</span>
+                        </div>
+                        <div class="${priceClass}">${priceDisplay}</div>
+                        <button class="${buttonClass}" onclick="viewCourse(${course.id}, ${course.isFree})">
+                            ${buttonText}
+                        </button>
+                        ${!course.isFree ? `
+                            <button class="course-btn-free" style="margin-top: 10px;" onclick="enrollCourse(${course.id}, ${course.isFree})">
+                                💳 Đăng Ký Ngay
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(courseElement);
+            });
+        }
+
+        // Hàm chuyển đổi mã danh mục thành tên hiển thị
+        function getCategoryName(categoryCode) {
+            const categories = {
+                'beginner': 'Người Mới Bắt Đầu',
+                'intermediate': 'Trung Cấp',
+                'advanced': 'Nâng Cao',
+                'business': 'Tiếng Anh Thương Mại'
+            };
+            return categories[categoryCode] || categoryCode;
+        }
+
+        // Hàm xem khóa học - CHO CẢ FREE VÀ PREMIUM
+        function viewCourse(courseId, isFree) {
+            window.location.href = `/Course/Learn/${courseId}`;
+        }
+
+        // Hàm đăng ký khóa học (chỉ cho premium)
+        function enrollCourse(courseId, isFree) {
+            if (confirm('Bạn có chắc muốn đăng ký khóa học này?')) {
+                fetch(`/Course/Enroll/${courseId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message);
+                        window.location.href = `/Course/Learn/${courseId}`;
+                    } else {
+                        alert('Lỗi: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Lỗi đăng ký:', error);
+                    alert('Lỗi kết nối server. Vui lòng thử lại.');
+                });
+            }
+        }
+
+        // Xử lý sự kiện khi trang được tải
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tải khóa học từ API backend
+            loadCoursesFromAPI();
+
+            // Thêm sự kiện cho các nút lọc
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Xóa lớp active khỏi tất cả các nút
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // Thêm lớp active cho nút được nhấn
+                    this.classList.add('active');
+
+                    // Lọc và hiển thị khóa học
+                    const filter = this.getAttribute('data-filter');
+
+                    // Load lại dữ liệu từ API và lọc
+                    fetch('/Course/GetCourses')
+                        .then(response => response.json())
+                        .then(courses => {
+                            displayCourses(filter, courses);
+                        });
+                });
+            });
+        });
+    </script>
+}

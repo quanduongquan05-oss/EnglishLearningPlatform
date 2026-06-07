@@ -1,0 +1,83 @@
+﻿@model List<EnglishLearningPlatform.Models.Course>
+@{
+    ViewData["Title"] = "Quản Lý Khóa Học";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">Quản Lý Khóa Học</h1>
+                <a href="@Url.Action("Create", "Course")" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Thêm Khóa Học
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow">
+                    <img src="@course.Thumbnail" class="card-img-top" alt="@course.Title" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">@course.Title</h5>
+                        <p class="card-text text-muted">@(course.Description?.Length > 100 ? course.Description.Substring(0, 100) + "..." : course.Description)</p>
+
+                        <div class="mb-2">
+                            <span class="badge bg-info">@course.Level</span>
+                            @if (course.IsFree)
+                            {
+                                <span class="badge bg-success">Miễn Phí</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">@course.Price.ToString("N0") VNĐ</span>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">@course.Duration phút</small>
+                            <div>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCourse(@course.CourseId)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function deleteCourse(courseId) {
+            if (confirm('Bạn có chắc chắn muốn xóa khóa học này?')) {
+                fetch('@Url.Action("DeleteCourse", "Admin")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ id: courseId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message);
+                        location.reload();
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra');
+                });
+            }
+        }
+    </script>
+}
